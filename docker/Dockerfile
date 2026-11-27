@@ -10,7 +10,7 @@ RUN cd /opt/universal-resolver-frontend && npm install && yarn run build
 
 # build image
 
-FROM nginx:alpine
+FROM nginx:1.30.8-alpine
 MAINTAINER Markus Sabadello <markus@danubetech.com>
 
 COPY --from=build /opt/universal-resolver-frontend/output/bundle.js /usr/share/nginx/html/bundle.js
@@ -20,6 +20,7 @@ ADD ./src/favicon.ico /usr/share/nginx/html/
 COPY ./src/env.js /usr/share/nginx/html/
 COPY ./src/env.template.js /usr/share/nginx/html/
 RUN sed -i 's/listen       80/listen       7081/g' /etc/nginx/conf.d/default.conf
+RUN echo 'server_tokens off;' > /etc/nginx/conf.d/00-server-tokens.conf
 
 # done
 
